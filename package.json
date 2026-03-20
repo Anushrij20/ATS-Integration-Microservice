@@ -1,0 +1,14 @@
+{
+  "name": "ats-microservice",
+  "version": "1.0.0",
+  "description": "ATS Integration Microservice",
+  "main": "index.js",
+  "scripts": {
+    "offline": "serverless offline"
+  },
+  "devDependencies": {
+    "serverless": "^4.33.0",
+    "serverless-offline": "^14.5.0",
+    "serverless-python-requirements": "^6.1.2"
+  }
+}

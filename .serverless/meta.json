@@ -1,0 +1,85 @@
+{
+  "C:\\Users\\Admin\\OneDrive\\Desktop\\ats-microservice\\serverless.yml": {
+    "versionFramework": "4.33.0",
+    "servicePath": "C:\\Users\\Admin\\OneDrive\\Desktop\\ats-microservice\\serverless.yml",
+    "serviceConfigFileName": "serverless.yml",
+    "service": {
+      "service": "ats-microservice",
+      "frameworkVersion": "^4.0.0",
+      "provider": {
+        "name": "aws",
+        "runtime": "python3.11",
+        "stage": "dev",
+        "region": "ap-south-1"
+      },
+      "plugins": [
+        "serverless-python-requirements",
+        "serverless-offline"
+      ],
+      "functions": {
+        "getJobs": {
+          "handler": "handlers/jobs.get_jobs",
+          "events": [
+            {
+              "httpApi": {
+                "path": "/jobs",
+                "method": "GET"
+              }
+            }
+          ]
+        },
+        "createCandidate": {
+          "handler": "handlers/candidates.create_candidate",
+          "events": [
+            {
+              "httpApi": {
+                "path": "/candidates",
+                "method": "POST"
+              }
+            }
+          ]
+        },
+        "getApplications": {
+          "handler": "handlers/applications.get_applications",
+          "events": [
+            {
+              "httpApi": {
+                "path": "/applications",
+                "method": "GET"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "provider": {
+      "name": "aws",
+      "runtime": "python3.11",
+      "stage": "dev",
+      "region": "ap-south-1"
+    },
+    "dashboard": {
+      "isEnabledForService": false,
+      "requiredAuthentication": false,
+      "orgFeaturesInUse": null,
+      "orgObservabilityIntegrations": null,
+      "serviceAppId": null,
+      "serviceProvider": null,
+      "instanceParameters": null
+    },
+    "serviceRawFile": "service: ats-microservice\r\n\r\nframeworkVersion: '^4.0.0'\r\n\r\nprovider:\r\n  name: aws\r\n  runtime: python3.11\r\n  stage: dev\r\n  region: ap-south-1\r\n\r\nplugins:\r\n  - serverless-python-requirements\r\n  - serverless-offline\r\n\r\nfunctions:\r\n  getJobs:\r\n    handler: handlers/jobs.get_jobs\r\n    events:\r\n      - httpApi:\r\n          path: /jobs\r\n          method: GET\r\n\r\n  createCandidate:\r\n    handler: handlers/candidates.create_candidate\r\n    events:\r\n      - httpApi:\r\n          path: /candidates\r\n          method: POST\r\n\r\n  getApplications:\r\n    handler: handlers/applications.get_applications\r\n    events:\r\n      - httpApi:\r\n          path: /applications\r\n          method: GET\r\n",
+    "command": [
+      "login"
+    ],
+    "options": {},
+    "orgId": "9f87e011-81e1-4688-a3ae-6f21865d8bb2",
+    "orgName": "anushri03",
+    "userId": "qmWmcDBGGM5mZ277Sq",
+    "userName": "anushri03",
+    "serviceProviderAwsCfStackId": null,
+    "serviceProviderAwsCfStackCreated": null,
+    "serviceProviderAwsCfStackUpdated": null,
+    "serviceProviderAwsCfStackStatus": null,
+    "serviceProviderAwsCfStackOutputs": null
+  }
+}

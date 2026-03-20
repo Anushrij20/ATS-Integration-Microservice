@@ -1,0 +1,35 @@
+service: ats-microservice
+
+frameworkVersion: '^4.0.0'
+
+provider:
+  name: aws
+  runtime: python3.11
+  stage: dev
+  region: ap-south-1
+  timeout: 30
+
+plugins:
+  - serverless-offline
+
+functions:
+  getJobs:
+    handler: handlers/jobs.get_jobs
+    events:
+      - httpApi:
+          path: /jobs
+          method: GET
+
+  createCandidate:
+    handler: handlers/candidates.create_candidate
+    events:
+      - httpApi:
+          path: /candidates
+          method: POST
+
+  getApplications:
+    handler: handlers/applications.get_applications
+    events:
+      - httpApi:
+          path: /applications
+          method: GET
